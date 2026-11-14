@@ -2,7 +2,6 @@
 import os
 from pathlib import Path
 
-
 def define_env(env):
 
     @env.macro
@@ -28,14 +27,9 @@ def define_env(env):
              '''.format(input_category=input_category, input_key=input_key)
 
     @env.macro
-    def secret_field(input_category, input_key, input_property='password'):
-        uid = '{}-{}-{}'.format(
-            input_category.replace(' ', '_'),
-            input_key.replace(' ', '_'),
-            input_property.replace(' ', '_'),
-        )
+    def button_with_secret(input_category, input_key, input_property='password'):
         js = (
-            "getAndCopySecret('{cat}', '{key}', '{prop}', this)"
+            "copySecretButton('{cat}', '{key}', '{prop}', this)"
             ".catch(() => {{"
             "this.classList.add('md-button--secondary');"
             "}})"
