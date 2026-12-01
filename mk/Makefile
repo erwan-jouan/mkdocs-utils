@@ -1,5 +1,5 @@
 GO_HTTP_SERVER:=docus-perso-mac
-DOCKER_IMAGE:=rone56/mkdocs-golden:9.6.14
+DOCKER_IMAGE:=rone56/mkdocs-golden:1.0.8
 DOCKER_FILE_PATH:=docs/mkdocs-utils/docker/Dockerfile
 
 .ONESHELL:
