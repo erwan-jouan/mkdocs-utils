@@ -39,7 +39,7 @@ jobs:
           new="$major.$minor.$patch"
           echo "current=$current" >> "$GITHUB_OUTPUT"
           echo "new=$new" >> "$GITHUB_OUTPUT"
-          echo "mkdocs_version=$(grep '^MKDOCS_VERSION' Makefile | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+          echo "zensical_version=$(grep '^ZENSICAL_VERSION' Makefile | cut -d= -f2)" >> "$GITHUB_OUTPUT"
 
       - name: Update version in files
         run: |
@@ -77,7 +77,7 @@ jobs:
           push: true
           platforms: linux/amd64,linux/arm64
           build-args: |
-            MKDOCS_VERSION=${{ steps.version.outputs.mkdocs_version }}
+            ZENSICAL_VERSION=${{ steps.version.outputs.zensical_version }}
           tags: |
             rone56/mkdocs-golden:${{ steps.version.outputs.new }}
             rone56/mkdocs-golden:latest
