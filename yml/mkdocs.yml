@@ -1,5 +1,7 @@
 site_name: Mkdocs - parent
 
+extra_css:
+  - mkdocs-utils/css/custom.css
 extra_javascript:
   - mkdocs-utils/js/mermaid.min.js
   - mkdocs-utils/js/secrets-client.js
