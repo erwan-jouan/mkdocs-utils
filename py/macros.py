@@ -10,6 +10,11 @@ def define_env(env):
         rel_parent_path = Path(page_path).parent
         HTML = '<ul>\n'
         target_path = os.path.join(rel_parent_path, rootdir)
+        if not os.path.isdir(target_path):
+            assets_root = env.variables.get('assets_root')
+            if assets_root:
+                page_rel = str(rel_parent_path.relative_to('docs'))
+                target_path = os.path.join(assets_root, page_rel, rootdir)
         for subdir, dirs, files in os.walk(target_path, topdown=False):
             for file in sorted(files):
                 file_path = rootdir + '/' + file
