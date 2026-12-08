@@ -1,6 +1,6 @@
 services:
   mkdocs:
-    image: rone56/mkdocs-golden:1.0.16
+    image: rone56/mkdocs-golden:1.0.17
     entrypoint: ["mkdocs"]
     volumes:
       - ${PWD}:/docs
