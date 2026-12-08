@@ -18,6 +18,7 @@ serve-no-secrets:
 
 site-build:
 	docker run --rm \
+		--entrypoint mkdocs \
 		-v $$(pwd):/docs \
 		$(DOCKER_IMAGE) build
 

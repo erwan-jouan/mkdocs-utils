@@ -27,7 +27,7 @@ HTML_TEMPLATE = """\
   .reveal .slides section {{ text-align: left; }}
   .reveal .slides section h2 {{ text-align: center; }}
   .reveal ul {{ margin-left: 1em; }}
-  .reveal img {{ max-height: 60vh; max-width: 90%; display: block; margin: 0 auto; }}
+  .reveal files {{ max-height: 60vh; max-width: 90%; display: block; margin: 0 auto; }}
   .reveal pre {{ font-size: 0.55em; }}
   .slide-number-in {{ color: #aaa; font-size: 0.4em; }}
 </style>
@@ -92,7 +92,7 @@ def _shape_to_html(shape) -> str:
             img_bytes = shape.image.blob
             mime = shape.image.content_type or "image/png"
             b64 = base64.b64encode(img_bytes).decode()
-            parts.append(f'      <img src="data:{mime};base64,{b64}" alt="">')
+            parts.append(f'      <files src="data:{mime};base64,{b64}" alt="">')
         except Exception:
             pass
         return "\n".join(parts)

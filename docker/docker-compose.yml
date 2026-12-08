@@ -1,6 +1,7 @@
 services:
   mkdocs:
     image: rone56/mkdocs-golden:1.0.15
+    entrypoint: ["mkdocs"]
     volumes:
       - ${PWD}:/docs
     ports:
